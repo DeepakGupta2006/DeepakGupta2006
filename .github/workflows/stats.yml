@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "0 */12 * * *"
+        - cron: "30 20 * * *"
   workflow_dispatch:
 permissions:
   contents: write
