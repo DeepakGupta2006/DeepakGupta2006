@@ -1,24 +1,24 @@
 {
   "login": "DeepakGupta2006",
-  "contributions": 251,
-  "stars": 36,
-  "prs": 4,
-  "issues": 0,
-  "repos": 17,
+  "contributions": 288,
+  "stars": 21,
+  "prs": 9,
+  "issues": 1,
+  "repos": 16,
   "followers": 6,
-  "streak_current": 2,
+  "streak_current": 5,
   "streak_longest": 17,
   "streak_start": "2026-11-09",
   "streak_end": "2026-11-25",
   "languages": [
     {
       "name": "Python",
-      "pct": 95.3,
+      "pct": 95.2,
       "color": "#3572A5"
     },
     {
       "name": "JavaScript",
-      "pct": 2.1,
+      "pct": 2.2,
       "color": "#f1e05a"
     },
     {
@@ -53,14 +53,6 @@
     }
   ],
   "daily": [
-    {
-      "date": "2026-10-30",
-      "count": 1
-    },
-    {
-      "date": "2026-10-31",
-      "count": 1
-    },
     {
       "date": "2026-11-01",
       "count": 1
@@ -147,7 +139,7 @@
     },
     {
       "date": "2026-11-22",
-      "count": 2
+      "count": 1
     },
     {
       "date": "2026-11-23",
@@ -167,16 +159,24 @@
     },
     {
       "date": "2026-11-27",
-      "count": 3
+      "count": 11
     },
     {
       "date": "2026-11-28",
-      "count": 2
+      "count": 7
     },
     {
       "date": "2026-11-29",
-      "count": 0
+      "count": 9
+    },
+    {
+      "date": "2026-11-30",
+      "count": 14
+    },
+    {
+      "date": "2026-12-01",
+      "count": 2
     }
   ],
-  "updated": "2026-11-29 06:40 UTC"
+  "updated": "2026-12-01 09:27 UTC"
 }
