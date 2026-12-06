@@ -18,11 +18,12 @@
 
 <img src="assets/h3.svg" width="100%" alt="Featured Projects"/>
 
-<a href="https://github.com/DeepakGupta2006/ZeroSpoof"><img src="assets/project1.svg" width="49%" alt="Zero Spoof"/></a>
+<a href="https://github.com/DeepakGupta2006/ZeroSpoof"><img src="assets/project1.svg" width="49%" alt="Zero Spoof"/></a> 
 <a href="https://github.com/DeepakGupta2006/fake-news-detector"><img src="assets/project2.svg" width="49%" alt="Fake News Detector"/></a>
 
-<a href="https://github.com/DeepakGupta2006/NextCart"><img src="assets/project3.svg" width="49%" alt="NextCart"/></a>
+<a href="https://github.com/DeepakGupta2006/NextCart"><img src="assets/project3.svg" width="49%" alt="NextCart"/></a> 
 <a href="https://github.com/DeepakGupta2006/food-del"><img src="assets/project4.svg" width="49%" alt="Food Delivery"/></a>
+
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 
@@ -30,8 +31,6 @@
 
 <a href="https://gitfut.com/DeepakGupta2006?country=in"><img src="assets/card.svg" width="28.8%" alt="GitFut card"/></a>
 <img src="assets/stats-panels.svg" width="69.5%" alt="GitHub stats"/>
-
-<a href="https://gitfut.com/DeepakGupta2006?country=in"><b>Get scouted →</b></a>
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 

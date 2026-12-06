@@ -3,7 +3,7 @@ on:
   push:
     branches: [main]
   schedule:
-        - cron: "30 20 * * *"
+    - cron: "30 20 * * *"   # once a day at 20:30 UTC = 2:00 AM IST
   workflow_dispatch:
 permissions:
   contents: write
@@ -20,6 +20,12 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_LOGIN: ${{ github.repository_owner }}
+      - name: Sync GitFut card
+        run: python scripts/gen_gitfut.py
+        continue-on-error: true
+        env:
+          GH_LOGIN: ${{ github.repository_owner }}
+          GITFUT_COUNTRY: in
       - name: Rebuild graphics
         run: python build.py
       - name: Commit changes

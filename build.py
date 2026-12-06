@@ -14,7 +14,7 @@ CONFIG = {
     "motto": "Build simple. Make it work. Then scale.",
     "photo": "photo.jpg",
     "gitfut_url": "https://gitfut.com/DeepakGupta2006?country=in",
-    "card": {"overall": 64, "pos": "RW", "name": "D GUPTA", "pac": 67, "sho": 64, "pas": 54, "dri": 75, "def": 40, "phy": 63},
+    "card": {"overall": 64, "pos": "CAM", "name": "R GUPTA", "pac": 69, "sho": 60, "pas": 64, "dri": 76, "def": 35, "phy": 64},
     "chips": ["he/him", "BCA", "Full-Stack", "AI / ML"],
     # Edit these three links. Email must start with mailto:
     "links": {
@@ -32,6 +32,16 @@ CONFIG = {
         ("Any fool can write code that a computer can understand. Good programmers write code that humans can understand.", "MARTIN FOWLER"),
         ("The best way to predict the future is to invent it.", "ALAN KAY"),
     ],
+    # "orbit" = animated orbiting icons, "marquee" = the old scrolling rows (uses stack_rows below)
+    "stack_style": "orbit",
+    "stack_orbits": [
+        {"name": "LANGUAGES", "rx": 150, "ry": 82, "dur": 34, "dir": 1,
+         "items": [("Python","python"),("JavaScript","javascript"),("TypeScript","typescript"),("C++","cplusplus"),("HTML","html5"),("CSS","css3")]},
+        {"name": "FRAMEWORKS & AI", "rx": 275, "ry": 140, "dur": 52, "dir": -1,
+         "items": [("React","react"),("Next.js","nextdotjs"),("Node.js","nodedotjs"),("Tailwind","tailwindcss"),("FastAPI","fastapi"),("Flask","flask"),("TensorFlow","tensorflow"),("PyTorch","pytorch"),("Pandas","pandas")]},
+        {"name": "DATA & TOOLS", "rx": 395, "ry": 196, "dur": 74, "dir": 1,
+         "items": [("MongoDB","mongodb"),("PostgreSQL","postgresql"),("MySQL","mysql"),("Docker","docker"),("Git","git"),("GitHub","github"),("Vercel","vercel"),("Linux","linux"),("Postman","postman"),("VS Code","vscode")]},
+    ],
     "stack_rows": [
         [("C++","cplusplus"),("React","react"),("Next.js","nextdotjs"),("Tailwind","tailwindcss"),("HTML","html5"),("CSS","css3"),("JavaScript","javascript"),("TypeScript","typescript"),("Python","python"),("Node.js","nodedotjs")],
         [("FastAPI","fastapi"),("VS Code","vscode"),("MongoDB","mongodb"),("PostgreSQL","postgresql"),("MySQL","mysql"),("Docker","docker"),("Git","git"),("GitHub","github"),("Flutter","flutter"),("Flask","flask")],
@@ -42,23 +52,34 @@ CONFIG = {
     "stats_manual": None,
     "projects": [
         {"name": "Zero Spoof", "desc": "Anti-spoofing system that detects fake faces, photos and replay attacks before they get access.",
-         "tags": ["Python", "OpenCV", "Deep Learning"], "lang": "Python", "color": "#34d399",
+         "tags": ["Python", "OpenCV", "Deep Learning"], "lang": "Python",
          "url": "https://github.com/DeepakGupta2006/ZeroSpoof"},
         {"name": "Fake News Detector", "desc": "NLP model that reads a news headline or article and tells you if it is real or fake.",
-         "tags": ["Python", "NLP", "scikit-learn", "Flask"], "lang": "Python", "color": "#38bdf8",
+         "tags": ["Python", "NLP", "scikit-learn", "Flask"], "lang": "Python",
          "url": "https://github.com/DeepakGupta2006/fake-news-detector"},
         {"name": "NextCart", "desc": "Full-stack shopping website with product pages, live cart, checkout and an admin panel.",
-         "tags": ["Next.js", "React", "MongoDB", "Tailwind"], "lang": "JavaScript", "color": "#818cf8",
+         "tags": ["Next.js", "React", "MongoDB", "Tailwind"], "lang": "JavaScript",
          "url": "https://github.com/DeepakGupta2006/NextCart"},
         {"name": "Food Delivery", "desc": "Food ordering app with menu browsing, cart, order placing and order tracking.",
-         "tags": ["React", "Node.js", "Express", "MongoDB"], "lang": "JavaScript", "color": "#fb923c",
+         "tags": ["React", "Node.js", "Express", "MongoDB"], "lang": "JavaScript",
          "url": "https://github.com/DeepakGupta2006/food-del"},
     ],
     "sections": ["About Me", "Tech Stack", "Featured Projects", "GitHub Stats", "Contribution Graph", "Let's Connect", "Random Dev Quote"],
 }
 
-C1, C2, C3 = "#22d3ee", "#818cf8", "#e879f9"
-BG = "#0a0c14"
+# ===== COLOR PALETTE: change PALETTE to: aurora, iceblade, viper, inferno, orchid or crimson =====
+PALETTE = "iceblade"
+PALETTES = {
+    "aurora":   dict(c=("#22d3ee", "#818cf8", "#e879f9"), bg="#0a0c14", card=("{CARD[0]}", "{CARD[1]}", "{CARD[2]}"), ct=("{CT[0]}", "{CT[1]}"), pan=("{PAN[0]}", "{PAN[1]}"), proj=("#34d399", "#38bdf8", "#818cf8", "#fb923c")),
+    "iceblade": dict(c=("#e0f2fe", "#38bdf8", "#2563eb"), bg="#050a14", card=("#1d4ed8", "#173a9c", "#0a1650"), ct=("#eaf4ff", "#b9d8ff"), pan=("#0b1426", "#070d1b"), proj=("#e0f2fe", "#38bdf8", "#60a5fa", "#2563eb"), blob=("#0ea5e9", "#2563eb", "#7dd3fc")),
+    "viper":    dict(c=("#b6ff3b", "#00f0c8", "#2f9bff"), bg="#04090c", card=("#0e8f7e", "#0a5a63", "#06222e"), ct=("#d9fff3", "#9ff5dc"), pan=("#0b1a1a", "#070f12"), proj=("#b6ff3b", "#00f0c8", "#38bdf8", "#a3e635")),
+    "inferno":  dict(c=("#ffd60a", "#ff7a00", "#ff1744"), bg="#0c0604", card=("#b3260f", "#6e1409", "#2a0805"), ct=("#ffe9d6", "#ffc9a3"), pan=("#1a0b08", "#0f0705"), proj=("#ffd60a", "#ff7a00", "#ff4d4d", "#ffb703")),
+    "orchid":   dict(c=("#ff6ec7", "#c026d3", "#7c3aed"), bg="#0c0510", card=("#a21caf", "#6b1b8c", "#2a0a45"), ct=("#ffe4f6", "#f5b5ea"), pan=("#150a1c", "#0d0612"), proj=("#ff6ec7", "#c026d3", "#a78bfa", "#f472b6")),
+    "crimson":  dict(c=("#e27884", "#c5205a", "#a30b44"), bg="#14050b", card=("#b3154f", "#7d0a38", "#3a0618"), ct=("#f7c9d1", "#f0a3ad"), pan=("#1c0a12", "#12060b"), proj=("#e27884", "#c5205a", "#f0a3ad", "#a30b44")),
+}
+_P = PALETTES[PALETTE]
+C1, C2, C3 = _P["c"]; BG = _P["bg"]; CARD = _P["card"]; CT = _P["ct"]; PAN = _P["pan"]; PROJ = _P["proj"]; BL = _P.get("blob", _P["c"])
+ROOT = pathlib.Path(__file__).parent
 SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
 MONO = "'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace"
 OUT = pathlib.Path(__file__).parent / "assets"
@@ -95,9 +116,9 @@ def banner(c, footer=False):
         for x in range(-700, 1701, 110):
             grid += f'<line x1="500" y1="{hz}" x2="{x}" y2="{H}"/>'
     blobs = f'''
-<circle r="140" fill="{C1}" opacity=".34" filter="url(#blur)"><animate attributeName="cx" values="180;360;180" dur="14s" repeatCount="indefinite"/><animate attributeName="cy" values="90;200;90" dur="11s" repeatCount="indefinite"/></circle>
-<circle r="150" fill="{C2}" opacity=".38" filter="url(#blur)"><animate attributeName="cx" values="520;640;520" dur="16s" repeatCount="indefinite"/><animate attributeName="cy" values="60;{H-40};60" dur="13s" repeatCount="indefinite"/></circle>
-<circle r="130" fill="{C3}" opacity=".30" filter="url(#blur)"><animate attributeName="cx" values="860;700;860" dur="15s" repeatCount="indefinite"/><animate attributeName="cy" values="220;80;220" dur="12s" repeatCount="indefinite"/></circle>'''
+<circle r="140" fill="{BL[0]}" opacity=".38" filter="url(#blur)"><animate attributeName="cx" values="180;360;180" dur="14s" repeatCount="indefinite"/><animate attributeName="cy" values="90;200;90" dur="11s" repeatCount="indefinite"/></circle>
+<circle r="150" fill="{BL[1]}" opacity=".42" filter="url(#blur)"><animate attributeName="cx" values="520;640;520" dur="16s" repeatCount="indefinite"/><animate attributeName="cy" values="60;{H-40};60" dur="13s" repeatCount="indefinite"/></circle>
+<circle r="130" fill="{BL[2]}" opacity=".26" filter="url(#blur)"><animate attributeName="cx" values="860;700;860" dur="15s" repeatCount="indefinite"/><animate attributeName="cy" values="220;80;220" dur="12s" repeatCount="indefinite"/></circle>'''
     corners = f'''<g fill="none" stroke="url(#aur)" stroke-width="2.5" stroke-linecap="round" filter="url(#glow)">
 <path d="M26 56V28a2 2 0 0 1 2-2h28"/><path d="M974 56V28a2 2 0 0 0-2-2h-28"/>
 <path d="M26 {H-56}v28a2 2 0 0 0 2 2h28"/><path d="M974 {H-56}v28a2 2 0 0 1-2 2h-28"/></g>'''
@@ -129,7 +150,7 @@ def banner(c, footer=False):
 <g transform="translate(500 244)"><rect x="-160" y="-19" width="320" height="38" rx="19" fill="#0f172a" fill-opacity=".8" stroke="url(#aur)" stroke-width="1.3"/>
 <path d="M-34-19H141a19 19 0 0 1 0 38H-34z" fill="url(#aur)"/>
 <text x="-97" y="4.5" text-anchor="middle" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="2" fill="#e2e8f0">PORTFOLIO</text>
-<text x="53" y="4.5" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="800" fill="#0a0c14">{esc(c["site_label"])}</text></g>'''
+<text x="53" y="4.5" text-anchor="middle" font-family="{MONO}" font-size="12" font-weight="800" fill="{BG}">{esc(c["site_label"])}</text></g>'''
     save("banner.svg", W, H, body)
 
 # ---------------- headers & divider ----------------
@@ -166,6 +187,49 @@ def chips(c):
     save("chips.svg", W, H, body)
 
 def stack(c):
+    if c.get("stack_style") == "marquee": return stack_marquee(c)
+    import json, math
+    icons = json.loads((pathlib.Path(__file__).parent / "icons.json").read_text(encoding="utf-8"))
+    icons["vscode"] = {"path": "M17.6 2.2L21.5 4.1V19.9L17.6 21.8L7.4 12.9L4.1 15.4L2.5 14.6V9.4L4.1 8.6L7.4 11.1ZM17.6 7.9L11.4 12L17.6 16.1Z", "hex": "2f9be4"}
+    over = {"numpy": "#4dabcf", "pandas": "#c084fc"}
+    def col(key):
+        if key in over: return over[key]
+        h = icons[key]["hex"]; r, g, bl = int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
+        return "#" + h if (.299*r + .587*g + .114*bl) / 255 > .32 else "#e2e8f0"
+    W, H = 1000, 500; cx, cy = 500, 248
+    ring_cols = [C1, C2, C3]
+    rings = ""; items = ""; legend = ""
+    for ri, ring in enumerate(c["stack_orbits"]):
+        rx, ry, dur, d = ring["rx"], ring["ry"], ring["dur"], ring.get("dir", 1)
+        rc = ring_cols[ri % 3]
+        path = f"M{cx-rx} {cy}a{rx} {ry} 0 1 1 {2*rx} 0a{rx} {ry} 0 1 1 {-2*rx} 0"
+        rings += f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{rc}" stroke-opacity=".30" stroke-width="1.4" stroke-dasharray="2 7" stroke-linecap="round"/>'
+        legend += (f'<circle cx="34" cy="{34+ri*22}" r="4.5" fill="{rc}"/><text x="46" y="{38+ri*22}" font-family="{MONO}" font-size="11.5" font-weight="700" letter-spacing="2.4" fill="#cbd5e1">{esc(ring["name"])}</text>')
+        n = len(ring["items"])
+        for i, (name, key) in enumerate(ring["items"]):
+            rule = ' fill-rule="evenodd"' if key == "vscode" else ""
+            kp = '' if d > 0 else ' keyPoints="1;0" keyTimes="0;1" calcMode="linear"'
+            items += (f'<g><animateMotion dur="{dur}s" begin="-{dur*i/n:.1f}s" repeatCount="indefinite" path="{path}"{kp}/>'
+                      f'<circle r="25" fill="{rc}" fill-opacity=".10" filter="url(#glow)"/>'
+                      f'<circle r="22" fill="url(#orb)" stroke="{rc}" stroke-opacity=".85" stroke-width="1.5"/>'
+                      f'<g transform="translate(-11 -11) scale(.9167)"><path d="{icons[key]["path"]}" fill="{col(key)}"{rule}/></g>'
+                      f'<text y="39" text-anchor="middle" font-family="{SANS}" font-size="10.5" font-weight="700" fill="#e2e8f0" stroke="{BG}" stroke-width="3.2" paint-order="stroke">{esc(name)}</text></g>')
+    hexp = " ".join(f"{cx+50*math.cos(math.radians(a)):.1f},{cy+50*math.sin(math.radians(a)):.1f}" for a in range(0, 360, 60))
+    core = (f'<circle cx="{cx}" cy="{cy}" r="92" fill="url(#core)"/>'
+            f'<g transform="translate({cx} {cy})"><polygon points="{" ".join(f"{62*math.cos(math.radians(a)):.1f},{62*math.sin(math.radians(a)):.1f}" for a in range(0, 360, 60))}" fill="none" stroke="url(#aur)" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="5 8"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="30s" repeatCount="indefinite"/></polygon></g>'
+            f'<polygon points="{hexp}" fill="{BG}" stroke="url(#aur)" stroke-width="2.2" filter="url(#glow)"/>'
+            f'<text x="{cx}" y="{cy+9}" text-anchor="middle" font-family="{MONO}" font-size="28" font-weight="800" fill="url(#aur)">&lt;/&gt;</text>'
+            f'<text x="{cx}" y="{cy+30}" text-anchor="middle" font-family="{MONO}" font-size="8.5" font-weight="700" letter-spacing="3" fill="#94a3b8">FULL STACK</text>')
+    body = f"""<defs>{GRAD}
+<radialGradient id="orb" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#1b2740"/><stop offset="1" stop-color="{BG}"/></radialGradient>
+<radialGradient id="core" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C2}" stop-opacity=".38"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></radialGradient>
+<linearGradient id="obg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PAN[0]}"/><stop offset="1" stop-color="{PAN[1]}"/></linearGradient></defs>
+<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="22" fill="url(#obg)" stroke="url(#aur)" stroke-opacity=".75" stroke-width="1.6"/>
+{stars(34, W, H, 21)}{rings}{core}{legend}{items}
+{laser('st', W, H, f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="22"/>', '6.4s', '.35')}"""
+    save("stack.svg", W, H, body)
+
+def stack_marquee(c):
     import json
     icons = json.loads((pathlib.Path(__file__).parent / "icons.json").read_text(encoding="utf-8"))
     icons["vscode"] = {"path": "M17.6 2.2L21.5 4.1V19.9L17.6 21.8L7.4 12.9L4.1 15.4L2.5 14.6V9.4L4.1 8.6L7.4 11.1ZM17.6 7.9L11.4 12L17.6 16.1Z", "hex": "2f9be4"}
@@ -204,6 +268,7 @@ def stack(c):
 
 def cards(c):
     for i, p in enumerate(c["projects"], 1):
+        p = dict(p); p.setdefault("color", PROJ[(i-1) % len(PROJ)])
         W, H = 480, 216
         lines = textwrap.wrap(p["desc"], 52)[:2]
         desc = "".join(f'<text x="26" y="{88+i2*21}" font-family="{SANS}" font-size="13.5" fill="#94a3b8">{esc(l)}</text>' for i2, l in enumerate(lines))
@@ -214,7 +279,7 @@ def cards(c):
             tg += f'<g transform="translate({tx:.0f} 130)"><rect width="{w:.0f}" height="24" rx="12" fill="{p['color']}" fill-opacity=".12" stroke="{p['color']}" stroke-opacity=".55"/><text x="{w/2:.0f}" y="16" text-anchor="middle" font-family="{MONO}" font-size="11" fill="#e2e8f0">{esc(t)}</text></g>'
             tx += w + 8
         body = f'''<defs>{GRAD}<linearGradient id="g{i}" gradientUnits="userSpaceOnUse" x1="-480" x2="0" y1="0" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="{C1}"/><stop offset=".5" stop-color="{C2}"/><stop offset="1" stop-color="{C3}"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="480 0" dur="5s" repeatCount="indefinite"/></linearGradient>
-<linearGradient id="bg{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131a2e"/><stop offset="1" stop-color="#0c1020"/></linearGradient></defs>
+<linearGradient id="bg{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PAN[0]}"/><stop offset="1" stop-color="{PAN[1]}"/></linearGradient></defs>
 <rect x="2" y="2" width="{W-4}" height="{H-4}" rx="16" fill="url(#bg{i})" stroke="url(#g{i})" stroke-width="1.6"/>
 <circle cx="{W-34}" cy="34" r="54" fill="{p['color']}" opacity=".09"/>
 <clipPath id="lc{i}"><rect x="2" y="2" width="{W-4}" height="{H-4}" rx="16"/></clipPath>
@@ -226,19 +291,27 @@ def cards(c):
 {desc}{tg}
 <rect x="26" y="170" width="{W-52}" height="1" fill="#1e293b"/>
 <circle cx="32" cy="193" r="5" fill="{p['color']}"/><text x="44" y="197" font-family="{SANS}" font-size="12.5" fill="#cbd5e1">{esc(p["lang"])}</text>
-<g transform="translate({W-26-150} 180)"><rect width="150" height="26" rx="13" fill="url(#aur)"/><text x="75" y="17.5" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="800" letter-spacing="1.5" fill="#0a0c14">VIEW PROJECT ↗</text></g>'''
+<g transform="translate({W-26-150} 180)"><rect width="150" height="26" rx="13" fill="url(#aur)"/><text x="75" y="17.5" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="800" letter-spacing="1.5" fill="{BG}">VIEW PROJECT ↗</text></g>'''
         save(f"project{i}.svg", W, H, body)
 
+def laser(uid, W, H, clip_inner, dur="4.6s", op=".55"):
+    """Animated laser sweep clipped to the shapes in clip_inner."""
+    return (f'<clipPath id="lz{uid}">{clip_inner}</clipPath>'
+            f'<linearGradient id="ls{uid}" gradientUnits="userSpaceOnUse" x1="-130" x2="-20" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/>'
+            f'<stop offset=".42" stop-color="{C1}" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".95"/><stop offset=".58" stop-color="{C3}" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>'
+            f'<animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="{W+260}" dur="{dur}" repeatCount="indefinite"/></linearGradient>'
+            f'<g clip-path="url(#lz{uid})"><rect width="{W}" height="{H}" fill="url(#ls{uid})" opacity="{op}" transform="skewX(-20)"/></g>')
+
 def about(c):
-    import base64
+    import base64, math
     W, H = 1000, 360
     photo = pathlib.Path(__file__).parent / c.get("photo", "photo.jpg")
-    px, py, pw, ph = 706, 32, 236, 295
-    cx = 340
+    ty, th = 32, 295
+    cx = 305
     lines = textwrap.wrap(c["bio"], 46)
     ws = [len(t)*8.2 + 38 for t in c["chips"]]; tot = sum(ws) + 12*(len(ws)-1)
     block = len(lines)*26 + 30 + 34 + 62
-    y0 = py + (ph - block)/2 + 16
+    y0 = ty + (th - block)/2 + 16
     t = ""
     for i, l in enumerate(lines):
         t += f'<text x="{cx}" y="{y0+i*26:.0f}" text-anchor="middle" font-family="{SANS}" font-size="16.5" fill="#94a3b8">{esc(l)}</text>'
@@ -251,33 +324,56 @@ def about(c):
         x += w + 12
     my = cy + 34 + 38
     t += f'<text x="{cx}" y="{my:.0f}" text-anchor="middle" font-family="Georgia,\'Times New Roman\',serif" font-style="italic" font-size="18" fill="#cbd5e1">{esc(c["motto"])}</text>'
-    img = ""
-    if photo.exists():
-        b64 = base64.b64encode(photo.read_bytes()).decode()
-        img = f'<image href="data:image/jpeg;base64,{b64}" x="{px}" y="{py}" width="{pw}" height="{ph}" preserveAspectRatio="xMidYMin slice" filter="url(#duo)"/>'
-    D = "9s"; KT = "0;.28;.9;1"
+
+    # ---- jigsaw puzzle: pieces fly in, lock together and reveal the photo, then scatter and repeat ----
+    cols, rows = 6, 7
+    pw_, ph_ = 252, 315; ix, iy = 684, 22
+    cw, chh = pw_/cols, ph_/rows
+    rng = random.Random(11)
+    hs = [[rng.choice((-1, 1)) for _ in range(cols-1)] for _ in range(rows)]
+    vs = [[rng.choice((-1, 1)) for _ in range(cols)] for _ in range(rows-1)]
+    KNOB = [("L", [(.38, 0)]), ("C", [(.40, .02), (.38, .10), (.34, .15)]), ("C", [(.28, .23), (.40, .32), (.50, .32)]),
+            ("C", [(.60, .32), (.72, .23), (.66, .15)]), ("C", [(.62, .10), (.60, .02), (.62, 0)]), ("L", [(1, 0)])]
+    def edge(p0, p1, sg):
+        if sg == 0: return f"L{p1[0]:.1f} {p1[1]:.1f}"
+        ux, uy = p1[0]-p0[0], p1[1]-p0[1]; l = math.hypot(ux, uy); nx, ny = uy/l, -ux/l
+        pt = lambda t, h: f"{p0[0]+ux*t+nx*sg*h*l:.1f} {p0[1]+uy*t+ny*sg*h*l:.1f}"
+        return "".join(cmd + " ".join(pt(t, h) for t, h in pts) + " " for cmd, pts in KNOB)
+    b64 = base64.b64encode(photo.read_bytes()).decode() if photo.exists() else ""
+    defs = f'<image id="phimg" href="data:image/jpeg;base64,{b64}" x="{ix}" y="{iy}" width="{pw_}" height="{ph_}" preserveAspectRatio="xMidYMin slice"/>' if b64 else ""
+    pieces = ""; n = 0
+    for r in range(rows):
+        for cc in range(cols):
+            x0, y0 = ix + cc*cw, iy + r*chh; x1, y1 = x0 + cw, y0 + chh
+            top = 0 if r == 0 else -vs[r-1][cc]; right = 0 if cc == cols-1 else hs[r][cc]
+            bottom = 0 if r == rows-1 else vs[r][cc]; left = 0 if cc == 0 else -hs[r][cc-1]
+            d = (f"M{x0:.1f} {y0:.1f}" + edge((x0, y0), (x1, y0), top) + edge((x1, y0), (x1, y1), right)
+                 + edge((x1, y1), (x0, y1), bottom) + edge((x0, y1), (x0, y0), left) + "Z")
+            pcx, pcy = (x0+x1)/2, (y0+y1)/2
+            sx, sy, rot = rng.uniform(-170, 170), rng.uniform(-140, 140), rng.uniform(-40, 40)
+            dl = .3 + rng.uniform(0, 3.4); ka = dl/12; kb = ka + 1.9/12; kc = 10.2/12
+            kt = f"0;{ka:.4f};{kb:.4f};{kc:.4f};1"
+            tr = f'<animateTransform attributeName="transform" type="translate" values="{sx:.0f} {sy:.0f};{sx:.0f} {sy:.0f};0 0;0 0;{sx:.0f} {sy:.0f}" keyTimes="{kt}" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.3 .1 .2 1;0 0 1 1;.6 0 .8 .4"/>'
+            ro = f'<animateTransform attributeName="transform" type="rotate" values="{rot:.0f} {pcx:.0f} {pcy:.0f};{rot:.0f} {pcx:.0f} {pcy:.0f};0 {pcx:.0f} {pcy:.0f};0 {pcx:.0f} {pcy:.0f};{rot:.0f} {pcx:.0f} {pcy:.0f}" keyTimes="{kt}" dur="12s" repeatCount="indefinite" calcMode="spline" keySplines="0 0 1 1;.3 .1 .2 1;0 0 1 1;.6 0 .8 .4"/>'
+            op = f'<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;{ka:.4f};{min(ka+.02, kb):.4f};{kc:.4f};1" dur="12s" repeatCount="indefinite"/>'
+            defs += f'<clipPath id="pz{n}"><path d="{d}"/></clipPath>'
+            pieces += (f'<g>{tr}{op}<g>{ro}<g clip-path="url(#pz{n})"><use href="#phimg"/><path d="{d}" fill="url(#glass)"/></g>'
+                       f'<path d="{d}" fill="none" stroke="#04080f" stroke-opacity=".75" stroke-width="1.5"/><path d="{d}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".6"/></g></g>')
+            n += 1
     br = f"""<g fill="none" stroke="url(#aur)" stroke-width="3" stroke-linecap="round" filter="url(#glow)">
-<path d="M{px-12} {py+28}V{py-6}H{px+22}"/><path d="M{px+pw+12} {py+28}V{py-6}H{px+pw-22}"/>
-<path d="M{px-12} {py+ph-28}V{py+ph+6}H{px+22}"/><path d="M{px+pw+12} {py+ph-28}V{py+ph+6}H{px+pw-22}"/></g>"""
-    body = f"""<defs>{GRAD}
-<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="table" tableValues=".03 .30 .62 .92"/><feFuncG type="table" tableValues=".05 .42 .78 .97"/><feFuncB type="table" tableValues=".12 .60 .92 1"/></feComponentTransfer></filter>
-<pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.5" fill="#000" opacity=".30"/></pattern>
-<clipPath id="rv"><rect x="{px}" y="{py}" width="{pw}" height="0"><animate attributeName="height" values="0;{ph};{ph};0" keyTimes="{KT}" dur="{D}" repeatCount="indefinite"/></rect></clipPath>
-<clipPath id="fr"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="4"/></clipPath>
-<linearGradient id="pbd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{C1}" stop-opacity=".18"/><stop offset=".6" stop-color="{C2}" stop-opacity=".07"/><stop offset="1" stop-color="#0a0c14" stop-opacity=".9"/></linearGradient>
-<radialGradient id="aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C2}" stop-opacity=".34"/><stop offset=".65" stop-color="{C1}" stop-opacity=".08"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></radialGradient>
-<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C2}" stop-opacity=".14"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></radialGradient>
-<linearGradient id="shn" gradientUnits="userSpaceOnUse" x1="-110" x2="-30" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="520 0" dur="4.5s" repeatCount="indefinite"/></linearGradient></defs>
-<ellipse cx="{cx}" cy="{py+ph/2}" rx="340" ry="150" fill="url(#halo)"/>
-<ellipse cx="{px+pw/2}" cy="{py+ph/2}" rx="210" ry="230" fill="url(#aura)"/>
+<path d="M{ix-14} {iy+26}V{iy-8}H{ix+20}"/><path d="M{ix+pw_+14} {iy+26}V{iy-8}H{ix+pw_-20}"/>
+<path d="M{ix-14} {iy+ph_-26}V{iy+ph_+8}H{ix+20}"/><path d="M{ix+pw_+14} {iy+ph_-26}V{iy+ph_+8}H{ix+pw_-20}"/></g>"""
+    body = f"""<defs>{GRAD}{defs}
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="{C3}" stop-opacity=".14"/></linearGradient>
+<radialGradient id="aura" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C2}" stop-opacity=".30"/><stop offset=".65" stop-color="{C1}" stop-opacity=".07"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></radialGradient>
+<radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C2}" stop-opacity=".14"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="{cx}" cy="{ty+th/2}" rx="340" ry="150" fill="url(#halo)"/>
+<ellipse cx="{ix+pw_/2}" cy="{iy+ph_/2}" rx="230" ry="215" fill="url(#aura)"/>
 {t}
-<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="4" fill="url(#pbd)"/>
-<g clip-path="url(#rv)">{img}<rect x="{px}" y="{py}" width="{pw}" height="{ph}" fill="url(#sl)"/></g>
-<g clip-path="url(#fr)"><rect x="{px}" y="{py}" width="{pw}" height="{ph}" fill="url(#shn)" transform="skewX(-16)"/></g>
-<rect x="{px}" y="{py}" width="{pw}" height="2.5" fill="url(#aur)" filter="url(#glow)"><animate attributeName="y" values="{py};{py+ph-2};{py+ph-2};{py}" keyTimes="{KT}" dur="{D}" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;.27;.3;.88;.9;1" dur="{D}" repeatCount="indefinite"/></rect>
-<rect x="{px+pw/2-14}" y="{py-6}" width="28" height="12" rx="3" fill="#0a0c14" stroke="url(#aur)" stroke-width="1.4"><animate attributeName="y" values="{py-6};{py+ph-8};{py+ph-8};{py-6}" keyTimes="{KT}" dur="{D}" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;.27;.3;.88;.9;1" dur="{D}" repeatCount="indefinite"/></rect>
-<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="4" fill="none" stroke="url(#aur)" stroke-opacity=".55" stroke-width="1.2"/>
-{br}"""
+<rect x="{ix}" y="{iy}" width="{pw_}" height="{ph_}" fill="{BG}" fill-opacity=".55"/>
+{pieces}
+{br}
+{laser('ab', W, H, f'<rect x="{ix}" y="{iy}" width="{pw_}" height="{ph_}"/>', '5.2s', '.5')}"""
     save("about.svg", W, H, body)
 
 # ---------------- scouting card + stats panels ----------------
@@ -288,6 +384,14 @@ def load_stats():
     except Exception: return None
 
 def fmt(v): return f"{v:,}" if isinstance(v, int) else "–"
+
+def sync_gitfut(c):
+    """If the workflow fetched your real GitFut numbers (data/gitfut.json), use them on the card."""
+    import json
+    try: d = json.loads((ROOT / "data" / "gitfut.json").read_text(encoding="utf-8"))
+    except Exception: return
+    for k in ("overall", "pos", "pac", "sho", "pas", "dri", "def", "phy"):
+        if d.get(k) not in (None, ""): c["card"][k] = d[k]
 
 def card(c):
     import base64
@@ -300,41 +404,40 @@ def card(c):
     shape = "M145 8C175 22 215 28 262 28V300C262 340 220 372 145 394C70 372 28 340 28 300V28C75 28 115 22 145 8Z"
     def stat(v, lab, x, y):
         return (f'<text x="{x}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="23" font-weight="800" fill="#f8fafc">{v}</text>'
-                f'<text x="{x+6}" y="{y}" font-family="{SANS}" font-size="16" font-weight="600" fill="#a5b4fc">{lab}</text>')
+                f'<text x="{x+6}" y="{y}" font-family="{SANS}" font-size="16" font-weight="600" fill="{CT[1]}">{lab}</text>')
     body = f'''<defs>{GRAD}
-<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b3a8a"/><stop offset=".5" stop-color="#4a2f9a"/><stop offset="1" stop-color="#1a1048"/></linearGradient>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CARD[0]}"/><stop offset=".5" stop-color="{CARD[1]}"/><stop offset="1" stop-color="{CARD[2]}"/></linearGradient>
 <linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="-120" x2="-40" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="460 0" dur="5s" repeatCount="indefinite"/></linearGradient>
 <linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
 <mask id="pf"><rect x="100" y="30" width="170" height="215" fill="url(#pfg)"/></mask>
 <clipPath id="ph"><rect x="112" y="40" width="150" height="195"/></clipPath>
 <clipPath id="cs"><path d="{shape}"/></clipPath>
-<radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#818cf8" stop-opacity=".30"/><stop offset="1" stop-color="#818cf8" stop-opacity="0"/></radialGradient></defs>
+<radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C2}" stop-opacity=".30"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></radialGradient></defs>
 <ellipse cx="145" cy="200" rx="150" ry="195" fill="url(#cg)"/>
 <path d="{shape}" fill="url(#br)"/>
 {img}
 <g clip-path="url(#cs)"><path d="{shape}" fill="none"/><rect x="0" y="0" width="{W}" height="{H}" fill="url(#shine)" transform="skewX(-18)"/></g>
 <path d="{shape}" fill="none" stroke="url(#aur)" stroke-width="3"/>
-<path d="{shape}" fill="none" stroke="#22d3ee" stroke-opacity=".55" stroke-width="1.2" transform="translate(145 200) scale(.935) translate(-145 -200)"/>
+<path d="{shape}" fill="none" stroke="{C1}" stroke-opacity=".55" stroke-width="1.2" transform="translate(145 200) scale(.935) translate(-145 -200)"/>
 <text x="68" y="104" text-anchor="middle" font-family="{SANS}" font-size="50" font-weight="800" fill="#f8fafc">{k["overall"]}</text>
-<text x="68" y="130" text-anchor="middle" font-family="{SANS}" font-size="19" font-weight="700" fill="#c7d2fe" letter-spacing="1">{esc(k["pos"])}</text>
-<g transform="translate(53 144)"><rect width="30" height="20" rx="2" fill="#fff"/><rect width="30" height="6.7" fill="#ff9933"/><rect y="13.3" width="30" height="6.7" fill="#138808"/><circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width="1"/><rect width="30" height="20" rx="2" fill="none" stroke="#c7d2fe" stroke-opacity=".5"/></g>
+<text x="68" y="130" text-anchor="middle" font-family="{SANS}" font-size="19" font-weight="700" fill="{CT[0]}" letter-spacing="1">{esc(k["pos"])}</text>
+<g transform="translate(53 144)"><rect width="30" height="20" rx="2" fill="#fff"/><rect width="30" height="6.7" fill="#ff9933"/><rect y="13.3" width="30" height="6.7" fill="#138808"/><circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width="1"/><rect width="30" height="20" rx="2" fill="none" stroke="{CT[0]}" stroke-opacity=".5"/></g>
 <text x="145" y="266" text-anchor="middle" font-family="{SANS}" font-size="25" font-weight="800" letter-spacing="1" fill="#f8fafc">{esc(k["name"])}</text>
-<rect x="68" y="275" width="154" height="1.5" fill="#c7d2fe" opacity=".5"/>
+<rect x="68" y="275" width="154" height="1.5" fill="{CT[0]}" opacity=".5"/>
 {stat(k["pac"],"PAC",98,306)}{stat(k["sho"],"SHO",98,332)}{stat(k["pas"],"PAS",98,358)}
-<rect x="145" y="288" width="1.5" height="76" fill="#c7d2fe" opacity=".35"/>
+<rect x="145" y="288" width="1.5" height="76" fill="{CT[0]}" opacity=".35"/>
 {stat(k["dri"],"DRI",176,306)}{stat(k["def"],"DEF",176,332)}{stat(k["phy"],"PHY",176,358)}
-<text x="145" y="381" text-anchor="middle" font-family="{MONO}" font-size="8.5" font-weight="700" letter-spacing="2" fill="#a5b4fc">GITFUT.COM</text>'''
+<text x="145" y="381" text-anchor="middle" font-family="{MONO}" font-size="8.5" font-weight="700" letter-spacing="2" fill="{CT[1]}">GITFUT.COM</text>'''
     save("card.svg", W, H, body)
 
 def panels(c, st):
     import datetime as _dt
     W, H = 700, 400; pw, ph = 345, 195
-    def panel(x, y, title, right="", w=None):
-        w = w or pw
-        return (f'<rect x="{x}" y="{y}" width="{w}" height="{ph}" rx="16" fill="url(#pbg)" stroke="url(#pst)" stroke-width="1.4"/>'
+    def panel(x, y, title, right=""):
+        return (f'<rect x="{x}" y="{y}" width="{pw}" height="{ph}" rx="16" fill="url(#pbg)" stroke="url(#pst)" stroke-width="1.4"/>'
                 f'<text x="{x+22}" y="{y+34}" font-family="{SANS}" font-size="16" font-weight="800" fill="url(#aur)">{esc(title)}</text>'
-                f'<text x="{x+w-22}" y="{y+33}" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="#64748b">{esc(right)}</text>'
-                f'<rect x="{x+22}" y="{y+45}" width="{w-44}" height="1" fill="#1e293b"/>')
+                f'<text x="{x+pw-22}" y="{y+33}" text-anchor="end" font-family="{MONO}" font-size="10.5" fill="#64748b">{esc(right)}</text>'
+                f'<rect x="{x+22}" y="{y+45}" width="{pw-44}" height="1" fill="#1e293b"/>')
     u = "@" + c["username"]
     s = st or {}
     langs = s.get("languages")
@@ -361,21 +464,46 @@ def panels(c, st):
             b += f'<circle cx="{x0+28}" cy="{y}" r="4.5" fill="{l["color"]}"/><text x="{x0+42}" y="{y+4}" font-family="{SANS}" font-size="13" fill="#cbd5e1">{esc(l["name"])}</text><text x="{x0+pw-22}" y="{y+4}" text-anchor="end" font-family="{MONO}" font-size="12.5" fill="#94a3b8">{l["pct"]}%</text>'
     else:
         b += f'<text x="{x0+pw/2}" y="110" text-anchor="middle" font-family="{SANS}" font-size="13" fill="#64748b">Fills automatically after the</text><text x="{x0+pw/2}" y="130" text-anchor="middle" font-family="{SANS}" font-size="13" fill="#64748b">first "Update GitHub stats" run</text>'
-    # 3) streak
-    y0 = 205; b += panel(0, y0, "Contribution Streak", "past year", w=700)
+    # 3) streak (bottom-left)
+    y0 = 205; b += panel(0, y0, "Contribution Streak", "past year")
     cur, lon = s.get("streak_current"), s.get("streak_longest")
     def md(d):
         try: return _dt.date.fromisoformat(d).strftime("%b %d").replace(" 0", " ")
         except Exception: return ""
-    rng = f'{md(s.get("streak_start"))} – {md(s.get("streak_end"))}' if s.get("streak_start") else "–"
-    for xx in (233, 467): b += f'<rect x="{xx}" y="{y0+62}" width="1" height="100" fill="#1e293b"/>'
-    b += f'<text x="117" y="{y0+105}" text-anchor="middle" font-family="{SANS}" font-size="28" font-weight="800" fill="#f1f5f9">{fmt(s.get("contributions"))}</text><text x="117" y="{y0+126}" text-anchor="middle" font-family="{SANS}" font-size="11" fill="#94a3b8">Total</text><text x="117" y="{y0+140}" text-anchor="middle" font-family="{SANS}" font-size="11" fill="#64748b">contributions</text>'
-    circ = 2*3.14159*30; frac = min(1, (cur or 0) / (lon or 1)) if lon else 0
-    b += f'<g transform="translate(350 {y0+98})"><circle r="30" fill="none" stroke="#1e293b" stroke-width="6"/><circle r="30" fill="none" stroke="url(#aur)" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="{frac*circ:.1f} {circ:.1f}"><animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{frac*circ:.1f} {circ:.1f}" dur="1.4s" fill="freeze"/></circle><text y="9" text-anchor="middle" font-family="{SANS}" font-size="26" font-weight="800" fill="#f1f5f9">{fmt(cur)}</text></g>'
-    b += f'<text x="350" y="{y0+150}" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="700" fill="{C1}">Current Streak</text>'
-    b += f'<text x="583" y="{y0+105}" text-anchor="middle" font-family="{SANS}" font-size="28" font-weight="800" fill="#f1f5f9">{fmt(lon)}</text><text x="583" y="{y0+126}" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="700" fill="{C3}">Longest</text><text x="583" y="{y0+142}" text-anchor="middle" font-family="{SANS}" font-size="10.5" fill="#64748b">{esc(rng)}</text>'
-    body = f'''<defs>{GRAD}<linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131a2e"/><stop offset="1" stop-color="#0c1020"/></linearGradient>
-<linearGradient id="pst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{C1}" stop-opacity=".55"/><stop offset=".5" stop-color="{C2}" stop-opacity=".35"/><stop offset="1" stop-color="{C3}" stop-opacity=".55"/></linearGradient></defs>{b}'''
+    rng_ = f'{md(s.get("streak_start"))} – {md(s.get("streak_end"))}' if s.get("streak_start") else "–"
+    for xx in (115, 230): b += f'<rect x="{xx}" y="{y0+62}" width="1" height="100" fill="#1e293b"/>'
+    b += f'<text x="57" y="{y0+105}" text-anchor="middle" font-family="{SANS}" font-size="26" font-weight="800" fill="#f1f5f9">{fmt(s.get("contributions"))}</text><text x="57" y="{y0+126}" text-anchor="middle" font-family="{SANS}" font-size="11" fill="#94a3b8">Total</text><text x="57" y="{y0+140}" text-anchor="middle" font-family="{SANS}" font-size="11" fill="#64748b">contributions</text>'
+    circ = 2*3.14159*27; frac = min(1, (cur or 0) / (lon or 1)) if lon else 0
+    b += f'<g transform="translate(172 {y0+98})"><circle r="27" fill="none" stroke="#1e293b" stroke-width="6"/><circle r="27" fill="none" stroke="url(#aur)" stroke-width="6" stroke-linecap="round" transform="rotate(-90)" stroke-dasharray="{frac*circ:.1f} {circ:.1f}"><animate attributeName="stroke-dasharray" from="0 {circ:.1f}" to="{frac*circ:.1f} {circ:.1f}" dur="1.4s" fill="freeze"/></circle><text y="9" text-anchor="middle" font-family="{SANS}" font-size="24" font-weight="800" fill="#f1f5f9">{fmt(cur)}</text></g>'
+    b += f'<text x="172" y="{y0+150}" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="700" fill="{C1}">Current Streak</text>'
+    b += f'<text x="288" y="{y0+105}" text-anchor="middle" font-family="{SANS}" font-size="26" font-weight="800" fill="#f1f5f9">{fmt(lon)}</text><text x="288" y="{y0+126}" text-anchor="middle" font-family="{SANS}" font-size="12" font-weight="700" fill="{C3}">Longest</text><text x="288" y="{y0+142}" text-anchor="middle" font-family="{SANS}" font-size="10" fill="#64748b">{esc(rng_)}</text>'
+    # 4) 30-day heatmap (bottom-right)
+    daily = s.get("daily") or []
+    b += panel(x0, y0, "30-Day Heatmap", "last 30 days")
+    if len(daily) >= 7:
+        vals = [d["count"] for d in daily]; dates = [_dt.date.fromisoformat(d["date"]) for d in daily]
+        mx = max(vals) or 1; best = dates[vals.index(max(vals))]; total = sum(vals)
+        off = dates[0].weekday(); cs, gp = 15, 3.5; gx, gy = x0 + 40, y0 + 58
+        for i, lab in enumerate("MTWTFSS"):
+            b += f'<text x="{gx-11}" y="{gy+i*(cs+gp)+12}" text-anchor="middle" font-family="{MONO}" font-size="9" fill="#64748b">{lab}</text>'
+        for i, v in enumerate(vals):
+            col_, row_ = (off+i)//7, (off+i) % 7
+            fill = '#1a2438' if v == 0 else f'{C2}'; fo = "" if v == 0 else f' fill-opacity="{.22 + .78*(v/mx)**.7:.2f}"'
+            pk = ' stroke="#fff" stroke-width="1.3"' if v == max(vals) else ""
+            b += f'<rect x="{gx+col_*(cs+gp):.1f}" y="{gy+row_*(cs+gp):.1f}" width="{cs}" height="{cs}" rx="4" fill="{fill}"{fo}{pk}><animate attributeName="opacity" from="0" to="1" dur=".6s" begin="{i*.03:.2f}s" fill="freeze"/></rect>'
+        tx = x0 + 178
+        b += (f'<text x="{tx}" y="{y0+100}" font-family="{SANS}" font-size="38" font-weight="800" fill="#f1f5f9">{total}</text>'
+              f'<text x="{tx}" y="{y0+120}" font-family="{SANS}" font-size="11.5" fill="#94a3b8">contributions</text>'
+              f'<g transform="translate({tx} {y0+132})"><rect width="146" height="24" rx="12" fill="url(#aur)"/><text x="73" y="16" text-anchor="middle" font-family="{SANS}" font-size="11.5" font-weight="800" fill="{BG}">Peak · {max(vals)} · {best.strftime("%b")} {best.day}</text></g>'
+              f'<text x="{tx}" y="{y0+178}" font-family="{MONO}" font-size="9" fill="#64748b">LESS</text>')
+        for j in range(5):
+            b += f'<rect x="{tx+30+j*17}" y="{y0+168}" width="12" height="12" rx="3.5" fill="{C2 if j else "#1a2438"}" fill-opacity="{[1,.28,.5,.75,1][j]}"/>'
+        b += f'<text x="{tx+30+5*17+4}" y="{y0+178}" font-family="{MONO}" font-size="9" fill="#64748b">MORE</text>'
+    else:
+        b += f'<text x="{x0+pw/2}" y="{y0+110}" text-anchor="middle" font-family="{SANS}" font-size="13" fill="#64748b">Fills after the first stats run</text>'
+    clip = f'<rect x="0" y="0" width="{pw}" height="{ph}" rx="16"/><rect x="{x0}" y="0" width="{pw}" height="{ph}" rx="16"/><rect x="0" y="{y0}" width="{pw}" height="{ph}" rx="16"/><rect x="{x0}" y="{y0}" width="{pw}" height="{ph}" rx="16"/>'
+    body = f'''<defs>{GRAD}<linearGradient id="pbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PAN[0]}"/><stop offset="1" stop-color="{PAN[1]}"/></linearGradient>
+<linearGradient id="pst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{C1}" stop-opacity=".55"/><stop offset=".5" stop-color="{C2}" stop-opacity=".35"/><stop offset="1" stop-color="{C3}" stop-opacity=".55"/></linearGradient></defs>{b}{laser("sp", W, H, clip, "5.4s", ".5")}'''
     save("stats-panels.svg", W, H, body)
 
 
@@ -414,12 +542,12 @@ def graph(c, st):
     if n >= 2:
         d = mono_path(xs, ys)
         area = d + f" L{xs[-1]:.1f} {B} L{xs[0]:.1f} {B} Z"
-        marks = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="#0a0c14" stroke="#fff" stroke-width="1.6"/>' for x, y in list(zip(xs, ys))[:-1])
+        marks = "".join(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{BG}" stroke="#fff" stroke-width="1.6"/>' for x, y in list(zip(xs, ys))[:-1])
         pk = vals.index(mx)
         label = f"Peak · {mx} · {fd(daily[pk]['date'])}"; pw_ = len(label)*7.4 + 30
         px_ = min(max(xs[pk] - 10, L - 24), R - pw_)
         peak = (f'<g transform="translate({px_:.1f} {max(58, ys[pk]-40):.1f})"><rect width="{pw_:.1f}" height="28" rx="14" fill="url(#aur)"/>'
-                f'<text x="{pw_/2:.1f}" y="18.5" text-anchor="middle" font-family="{SANS}" font-size="12.5" font-weight="800" fill="#0a0c14">{esc(label)}</text></g>') if mx > 0 else ""
+                f'<text x="{pw_/2:.1f}" y="18.5" text-anchor="middle" font-family="{SANS}" font-size="12.5" font-weight="800" fill="{BG}">{esc(label)}</text></g>') if mx > 0 else ""
         lab = ""
         for i in range(0, n, 5):
             lab += f'<text x="{xs[i]:.1f}" y="{B+22}" text-anchor="middle" font-family="{SANS}" font-size="12" fill="#64748b">{fd(daily[i]["date"])}</text>'
@@ -435,12 +563,12 @@ def graph(c, st):
         rng = "Last 30 days"
     body = f"""<defs>{GRAD}<linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="{L}" x2="{R}" y1="0" y2="0"><stop offset="0" stop-color="{C1}"/><stop offset=".5" stop-color="{C2}"/><stop offset="1" stop-color="{C3}"/></linearGradient>
 <linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{C2}" stop-opacity=".38"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></linearGradient>
-<linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#131a2e"/><stop offset="1" stop-color="#0b0f1d"/></linearGradient></defs>
+<linearGradient id="gbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{PAN[0]}"/><stop offset="1" stop-color="{PAN[1]}"/></linearGradient></defs>
 <rect x="2" y="2" width="{W-4}" height="{H-4}" rx="20" fill="url(#gbg)" stroke="url(#aur)" stroke-opacity=".7" stroke-width="1.6"/>
 <g fill="none" stroke="url(#aur)" stroke-width="2.6" stroke-linecap="round"><path d="M24 58V30a4 4 0 0 1 4-4h28"/><path d="M{W-24} {H-58}v28a4 4 0 0 1-4 4h-28"/></g>
 <circle cx="76" cy="42" r="5" fill="{C1}"/><text x="92" y="48" font-family="{SANS}" font-size="18" font-weight="800" letter-spacing="1.2" fill="url(#aur)">CONTRIBUTION ACTIVITY</text>
 <text x="{W-40}" y="47" text-anchor="end" font-family="{SANS}" font-size="14" fill="#e2e8f0">{esc(rng)}</text>
-{grid}{chart}"""
+{grid}{chart}{laser("gr", W, H, f'<rect x="2" y="2" width="{W-4}" height="{H-4}" rx="20"/>', "6.2s", ".4")}"""
     save("graph.svg", W, H, body)
 
 def connect(c):
@@ -486,6 +614,11 @@ def readme(c):
     u = c["username"]
     P = lambda i: f'<a href="{c["projects"][i]["url"]}"><img src="assets/project{i+1}.svg" width="49%" alt="{c["projects"][i]["name"]}"/></a>'
     n = len(c["projects"])
+    # If the workflow downloaded your live GitFut card image, show that. Otherwise use the generated card.
+    card_src = "assets/card.svg"
+    for ext in ("png", "webp", "jpg"):
+        if (pathlib.Path(__file__).parent / "assets" / f"gitfut-card.{ext}").exists():
+            card_src = f"assets/gitfut-card.{ext}"; break
     L = c["links"]
     buttons = " ".join(f'<a href="{L[k]}"><img src="assets/btn-{i}.svg" height="52" alt="{n_}"/></a>' for k, i, n_ in [("linkedin", "linkedin", "LinkedIn"), ("email", "gmail", "Email"), ("instagram", "instagram", "Instagram")])
     proj = "\n".join(P(i) + ("\n" if i % 2 else " ") for i in range(n))
@@ -515,10 +648,8 @@ def readme(c):
 
 <img src="assets/h4.svg" width="100%" alt="GitHub Stats"/>
 
-<a href="{c["gitfut_url"]}"><img src="assets/card.svg" width="28.8%" alt="GitFut card"/></a>
+<a href="{c["gitfut_url"]}"><img src="{card_src}" width="28.8%" alt="GitFut card"/></a>
 <img src="assets/stats-panels.svg" width="69.5%" alt="GitHub stats"/>
-
-<a href="{c["gitfut_url"]}"><b>Get scouted →</b></a>
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 
@@ -547,7 +678,7 @@ def readme(c):
 if __name__ == "__main__":
     c = CONFIG
     st = load_stats() or c.get("stats_manual")
-    banner(c); banner(c, footer=True); divider(); chips(c); about(c); card(c); panels(c, st); graph(c, st); stack(c); cards(c); connect(c); devquote(c)
+    sync_gitfut(c); banner(c); banner(c, footer=True); divider(); chips(c); about(c); card(c); panels(c, st); graph(c, st); stack(c); cards(c); connect(c); devquote(c)
     for i, s in enumerate(c["sections"], 1): header(s, i)
     readme(c); print("built:", sorted(p.name for p in OUT.iterdir()))
 
