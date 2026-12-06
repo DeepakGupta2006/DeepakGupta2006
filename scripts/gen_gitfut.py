@@ -38,7 +38,7 @@ def fetch_image():
         print("saved card image", ext, len(raw)); return
 
 def main():
-    fetch_image()
+    if os.environ.get("GITFUT_IMAGE") == "1": fetch_image()
     data = None
     for url in (f"https://gitfut.com/api/card/{LOGIN}?country={COUNTRY}", f"https://gitfut.com/api/card/{LOGIN}"):
         try:

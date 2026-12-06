@@ -14,6 +14,8 @@ CONFIG = {
     "motto": "Build simple. Make it work. Then scale.",
     "photo": "photo.jpg",
     "gitfut_url": "https://gitfut.com/DeepakGupta2006?country=in",
+    # False = Ice Blade card drawn by build.py (numbers sync from GitFut). True = use GitFut's own downloaded picture.
+    "use_gitfut_image": False,
     "card": {"overall": 64, "pos": "CAM", "name": "R GUPTA", "pac": 69, "sho": 60, "pas": 64, "dri": 76, "def": 35, "phy": 64},
     "chips": ["he/him", "BCA", "Full-Stack", "AI / ML"],
     # Edit these three links. Email must start with mailto:
@@ -125,8 +127,9 @@ def banner(c, footer=False):
     if footer:
         body = f'''<defs>{GRAD}<filter id="blur" filterUnits="userSpaceOnUse" x="-400" y="-400" width="1800" height="1000"><feGaussianBlur stdDeviation="45"/></filter>
 <clipPath id="c"><rect width="{W}" height="{H}" rx="22"/></clipPath>
-<linearGradient id="nm" gradientUnits="userSpaceOnUse" x1="0" x2="500" y1="0" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".33" stop-color="{C1}"/><stop offset=".66" stop-color="{C2}"/><stop offset="1" stop-color="#e0f2fe"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="500 0" dur="7s" repeatCount="indefinite"/></linearGradient></defs>
-<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{BG}"/>{blobs}{stars(30,W,H,7)}</g>
+<linearGradient id="nm" gradientUnits="userSpaceOnUse" x1="0" x2="500" y1="0" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".33" stop-color="{C1}"/><stop offset=".66" stop-color="{C2}"/><stop offset="1" stop-color="#e0f2fe"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="500 0" dur="7s" repeatCount="indefinite"/></linearGradient>
+<linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="-300" x2="-100" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="1400 0" dur="6s" repeatCount="indefinite"/></linearGradient></defs>
+<g clip-path="url(#c)"><rect width="{W}" height="{H}" fill="{BG}"/>{blobs}{stars(30,W,H,7)}<rect width="{W}" height="{H}" fill="url(#sweep)" transform="skewX(-18)"/></g>
 <rect x="1.5" y="1.5" width="{W-3}" height="{H-3}" rx="21" fill="none" stroke="url(#aur)" stroke-opacity=".55" stroke-width="1.5"/>
 {corners}
 <text x="500" y="83" text-anchor="middle" font-family="{MONO}" font-size="20" font-weight="700" letter-spacing="10" fill="url(#nm)">THANKS FOR VISITING</text>'''
@@ -396,38 +399,52 @@ def sync_gitfut(c):
 def card(c):
     import base64
     k = c["card"]; W, H = 290, 400
+    FONT = "'Bebas Neue','Oswald','Arial Narrow','Segoe UI',Arial,sans-serif"
     photo = pathlib.Path(__file__).parent / c.get("photo", "photo.jpg")
     img = ""
     if photo.exists():
         b64 = base64.b64encode(photo.read_bytes()).decode()
-        img = f'<image href="data:image/jpeg;base64,{b64}" x="112" y="40" width="150" height="195" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)" mask="url(#pf)"/>'
+        img = f'<image href="data:image/jpeg;base64,{b64}" x="112" y="34" width="150" height="195" preserveAspectRatio="xMidYMin slice" clip-path="url(#ph)" mask="url(#pf)"/>'
     shape = "M145 8C175 22 215 28 262 28V300C262 340 220 372 145 394C70 372 28 340 28 300V28C75 28 115 22 145 8Z"
+    TL = lambda txt, size: f'textLength="{len(str(txt))*size*.5:.0f}" lengthAdjust="spacingAndGlyphs"'
     def stat(v, lab, x, y):
-        return (f'<text x="{x}" y="{y}" text-anchor="end" font-family="{SANS}" font-size="23" font-weight="800" fill="#f8fafc">{v}</text>'
-                f'<text x="{x+6}" y="{y}" font-family="{SANS}" font-size="16" font-weight="600" fill="{CT[1]}">{lab}</text>')
+        return (f'<text x="{x}" y="{y}" text-anchor="end" font-family="{FONT}" font-size="27" font-weight="700" fill="#f4faff" {TL(v, 27)}>{v}</text>'
+                f'<text x="{x+7}" y="{y}" font-family="{FONT}" font-size="21" font-weight="400" fill="{CT[1]}" {TL(lab, 21)}>{lab}</text>')
+    lang = esc(str(c["card"].get("lang", "JS")))
     body = f'''<defs>{GRAD}
-<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CARD[0]}"/><stop offset=".5" stop-color="{CARD[1]}"/><stop offset="1" stop-color="{CARD[2]}"/></linearGradient>
-<linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="-120" x2="-40" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="460 0" dur="5s" repeatCount="indefinite"/></linearGradient>
-<linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
-<mask id="pf"><rect x="100" y="30" width="170" height="215" fill="url(#pfg)"/></mask>
-<clipPath id="ph"><rect x="112" y="40" width="150" height="195"/></clipPath>
+<linearGradient id="br" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{CARD[0]}"/><stop offset=".55" stop-color="{CARD[1]}"/><stop offset="1" stop-color="{CARD[2]}"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="{C1}" stop-opacity=".16"/><stop offset="1" stop-color="{C2}" stop-opacity=".30"/></linearGradient>
+<pattern id="brush" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><rect width="3" height="1" fill="#fff" opacity=".07"/></pattern>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4faff"/><stop offset=".5" stop-color="{C2}"/><stop offset="1" stop-color="#f4faff"/></linearGradient>
+<linearGradient id="pfg" x1="0" y1="0" x2="0" y2="1"><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>
+<radialGradient id="pfr" cx=".5" cy=".45" r=".56"><stop offset=".62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+<mask id="pf"><rect x="104" y="26" width="166" height="206" fill="url(#pfr)"/></mask>
+<clipPath id="ph"><rect x="112" y="34" width="150" height="195"/></clipPath>
 <clipPath id="cs"><path d="{shape}"/></clipPath>
-<radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C2}" stop-opacity=".30"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></radialGradient></defs>
+<radialGradient id="cg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="{C2}" stop-opacity=".30"/><stop offset="1" stop-color="{C2}" stop-opacity="0"/></radialGradient>
+<radialGradient id="soft" cx=".5" cy=".42" r=".5"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<linearGradient id="shine" gradientUnits="userSpaceOnUse" x1="-120" x2="-40" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".42" stop-color="{C1}" stop-opacity=".30"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset=".58" stop-color="{C3}" stop-opacity=".30"/><stop offset="1" stop-color="#fff" stop-opacity="0"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="470" dur="4.8s" repeatCount="indefinite"/></linearGradient></defs>
 <ellipse cx="145" cy="200" rx="150" ry="195" fill="url(#cg)"/>
 <path d="{shape}" fill="url(#br)"/>
+<g clip-path="url(#cs)"><rect x="145" y="0" width="150" height="{H}" fill="url(#metal)"/><rect width="{W}" height="{H}" fill="url(#brush)"/>
+<text x="150" y="250" text-anchor="middle" font-family="{FONT}" font-size="150" font-style="italic" font-weight="700" fill="#fff" opacity=".07" transform="rotate(-8 150 250)">FUT</text>
+<ellipse cx="183" cy="120" rx="82" ry="92" fill="url(#soft)" opacity=".45"/></g>
 {img}
-<g clip-path="url(#cs)"><path d="{shape}" fill="none"/><rect x="0" y="0" width="{W}" height="{H}" fill="url(#shine)" transform="skewX(-18)"/></g>
-<path d="{shape}" fill="none" stroke="url(#aur)" stroke-width="3"/>
-<path d="{shape}" fill="none" stroke="{C1}" stroke-opacity=".55" stroke-width="1.2" transform="translate(145 200) scale(.935) translate(-145 -200)"/>
-<text x="68" y="104" text-anchor="middle" font-family="{SANS}" font-size="50" font-weight="800" fill="#f8fafc">{k["overall"]}</text>
-<text x="68" y="130" text-anchor="middle" font-family="{SANS}" font-size="19" font-weight="700" fill="{CT[0]}" letter-spacing="1">{esc(k["pos"])}</text>
-<g transform="translate(53 144)"><rect width="30" height="20" rx="2" fill="#fff"/><rect width="30" height="6.7" fill="#ff9933"/><rect y="13.3" width="30" height="6.7" fill="#138808"/><circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width="1"/><rect width="30" height="20" rx="2" fill="none" stroke="{CT[0]}" stroke-opacity=".5"/></g>
-<text x="145" y="266" text-anchor="middle" font-family="{SANS}" font-size="25" font-weight="800" letter-spacing="1" fill="#f8fafc">{esc(k["name"])}</text>
-<rect x="68" y="275" width="154" height="1.5" fill="{CT[0]}" opacity=".5"/>
-{stat(k["pac"],"PAC",98,306)}{stat(k["sho"],"SHO",98,332)}{stat(k["pas"],"PAS",98,358)}
-<rect x="145" y="288" width="1.5" height="76" fill="{CT[0]}" opacity=".35"/>
-{stat(k["dri"],"DRI",176,306)}{stat(k["def"],"DEF",176,332)}{stat(k["phy"],"PHY",176,358)}
-<text x="145" y="381" text-anchor="middle" font-family="{MONO}" font-size="8.5" font-weight="700" letter-spacing="2" fill="{CT[1]}">GITFUT.COM</text>'''
+<g clip-path="url(#cs)"><rect x="0" y="0" width="{W}" height="{H}" fill="url(#shine)" opacity=".7" transform="skewX(-18)"/></g>
+<path d="{shape}" fill="none" stroke="url(#rim)" stroke-width="3.2"/>
+<path d="{shape}" fill="none" stroke="{C1}" stroke-opacity=".65" stroke-width="1.1" transform="translate(145 200) scale(.935) translate(-145 -200)"/>
+<path d="{shape}" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width=".8" stroke-dasharray="2 5" transform="translate(145 200) scale(.905) translate(-145 -200)"/>
+<text x="66" y="108" text-anchor="middle" font-family="{FONT}" font-size="58" font-weight="700" fill="#f4faff" {TL(k["overall"], 58)}>{k["overall"]}</text>
+<text x="66" y="134" text-anchor="middle" font-family="{FONT}" font-size="25" fill="{CT[0]}" {TL(k["pos"], 25)}>{esc(k["pos"])}</text>
+<rect x="46" y="143" width="40" height="1.3" fill="{CT[0]}" opacity=".5"/>
+<g transform="translate(51 154)"><rect width="30" height="20" rx="2" fill="#fff"/><rect width="30" height="6.7" fill="#ff9933"/><rect y="13.3" width="30" height="6.7" fill="#138808"/><circle cx="15" cy="10" r="2.5" fill="none" stroke="#000080" stroke-width="1"/><rect width="30" height="20" rx="2" fill="none" stroke="{CT[0]}" stroke-opacity=".5"/></g>
+<rect x="51" y="184" width="30" height="30" rx="3" fill="#f7df1e"/><text x="66" y="206" text-anchor="middle" font-family="{FONT}" font-size="19" font-weight="700" fill="#111" {TL(lang, 19)}>{lang}</text>
+<text x="145" y="270" text-anchor="middle" font-family="{FONT}" font-size="34" font-weight="700" fill="#f4faff" {TL(k["name"], 34)}>{esc(k["name"])}</text>
+<rect x="64" y="277" width="162" height="1.5" fill="{CT[0]}" opacity=".55"/>
+{stat(k["pac"],"PAC",98,308)}{stat(k["sho"],"SHO",98,334)}{stat(k["pas"],"PAS",98,360)}
+<rect x="145" y="289" width="1.5" height="76" fill="{CT[0]}" opacity=".4"/>
+{stat(k["dri"],"DRI",179,308)}{stat(k["def"],"DEF",179,334)}{stat(k["phy"],"PHY",179,360)}
+<text x="145" y="381" text-anchor="middle" font-family="{MONO}" font-size="8" font-weight="700" letter-spacing="2.5" fill="{CT[1]}" opacity=".85">GITFUT.COM</text>'''
     save("card.svg", W, H, body)
 
 def panels(c, st):
@@ -616,9 +633,10 @@ def readme(c):
     n = len(c["projects"])
     # If the workflow downloaded your live GitFut card image, show that. Otherwise use the generated card.
     card_src = "assets/card.svg"
-    for ext in ("png", "webp", "jpg"):
-        if (pathlib.Path(__file__).parent / "assets" / f"gitfut-card.{ext}").exists():
-            card_src = f"assets/gitfut-card.{ext}"; break
+    if c.get("use_gitfut_image"):
+        for ext in ("png", "webp", "jpg"):
+            if (pathlib.Path(__file__).parent / "assets" / f"gitfut-card.{ext}").exists():
+                card_src = f"assets/gitfut-card.{ext}"; break
     L = c["links"]
     buttons = " ".join(f'<a href="{L[k]}"><img src="assets/btn-{i}.svg" height="52" alt="{n_}"/></a>' for k, i, n_ in [("linkedin", "linkedin", "LinkedIn"), ("email", "gmail", "Email"), ("instagram", "instagram", "Instagram")])
     proj = "\n".join(P(i) + ("\n" if i % 2 else " ") for i in range(n))
