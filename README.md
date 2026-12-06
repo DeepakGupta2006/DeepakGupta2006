@@ -29,7 +29,7 @@
 
 <img src="assets/h4.svg" width="100%" alt="GitHub Stats"/>
 
-<a href="https://gitfut.com/DeepakGupta2006?country=in"><img src="assets/gitfut-card.png" width="28.8%" alt="GitFut card"/></a>
+<a href="https://gitfut.com/DeepakGupta2006?country=in"><img src="assets/card.svg" width="28.8%" alt="GitFut card"/></a>
 <img src="assets/stats-panels.svg" width="69.5%" alt="GitHub stats"/>
 
 <img src="assets/divider.svg" width="100%" alt=""/>
