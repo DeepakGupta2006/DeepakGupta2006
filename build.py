@@ -343,7 +343,15 @@ def about(c):
         pt = lambda t, h: f"{p0[0]+ux*t+nx*sg*h*l:.1f} {p0[1]+uy*t+ny*sg*h*l:.1f}"
         return "".join(cmd + " ".join(pt(t, h) for t, h in pts) + " " for cmd, pts in KNOB)
     b64 = base64.b64encode(photo.read_bytes()).decode() if photo.exists() else ""
-    defs = f'<image id="phimg" href="data:image/jpeg;base64,{b64}" x="{ix}" y="{iy}" width="{pw_}" height="{ph_}" preserveAspectRatio="xMidYMin slice"/>' if b64 else ""
+    def _rgb(h): h = h.lstrip("#"); return [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]
+    tint = c.get("photo_tint", True)
+    stops = [_rgb(c.get("photo_shadow", "#050d22")), _rgb(C3), _rgb(C2), _rgb(C1)]
+    tv = lambda i: " ".join(f"{st[i]:.3f}" for st in stops)
+    duo = (f'<filter id="duo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/>'
+           f'<feComponentTransfer><feFuncR type="linear" slope="1.3"/><feFuncG type="linear" slope="1.3"/><feFuncB type="linear" slope="1.3"/></feComponentTransfer>'
+           f'<feComponentTransfer><feFuncR type="table" tableValues="{tv(0)}"/><feFuncG type="table" tableValues="{tv(1)}"/><feFuncB type="table" tableValues="{tv(2)}"/></feComponentTransfer></filter>') if tint else ""
+    ftr = ' filter="url(#duo)"' if tint else ""
+    defs = duo + (f'<image id="phimg"{ftr} href="data:image/jpeg;base64,{b64}" x="{ix}" y="{iy}" width="{pw_}" height="{ph_}" preserveAspectRatio="xMidYMin slice"/>' if b64 else "")
     pieces = ""; n = 0
     for r in range(rows):
         for cc in range(cols):
@@ -363,6 +371,7 @@ def about(c):
             pieces += (f'<g>{tr}{op}<g>{ro}<g clip-path="url(#pz{n})"><use href="#phimg"/><path d="{d}" fill="url(#glass)"/></g>'
                        f'<path d="{d}" fill="none" stroke="#04080f" stroke-opacity=".75" stroke-width="1.5"/><path d="{d}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".6"/></g></g>')
             n += 1
+    full = (f'<use href="#phimg" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.46;.49;.835;.855;1" dur="12s" repeatCount="indefinite"/></use>') if b64 else ""
     br = f"""<g fill="none" stroke="url(#aur)" stroke-width="3" stroke-linecap="round" filter="url(#glow)">
 <path d="M{ix-14} {iy+26}V{iy-8}H{ix+20}"/><path d="M{ix+pw_+14} {iy+26}V{iy-8}H{ix+pw_-20}"/>
 <path d="M{ix-14} {iy+ph_-26}V{iy+ph_+8}H{ix+20}"/><path d="M{ix+pw_+14} {iy+ph_-26}V{iy+ph_+8}H{ix+pw_-20}"/></g>"""
@@ -375,6 +384,7 @@ def about(c):
 {t}
 <rect x="{ix}" y="{iy}" width="{pw_}" height="{ph_}" fill="{BG}" fill-opacity=".55"/>
 {pieces}
+{full}
 {br}
 {laser('ab', W, H, f'<rect x="{ix}" y="{iy}" width="{pw_}" height="{ph_}"/>', '5.2s', '.5')}"""
     save("about.svg", W, H, body)
