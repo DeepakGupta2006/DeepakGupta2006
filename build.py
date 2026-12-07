@@ -55,16 +55,20 @@ CONFIG = {
     "projects": [
         {"name": "Zero Spoof", "desc": "Anti-spoofing system that detects fake faces, photos and replay attacks before they get access.",
          "tags": ["Python", "OpenCV", "Deep Learning"], "lang": "Python",
-         "url": "https://github.com/DeepakGupta2006/ZeroSpoof"},
+         "live": "",  # <- paste the live website link of this project here, example "https://my-app.vercel.app"
+         "url": "https://zero-spoof.vercel.app"},
         {"name": "Fake News Detector", "desc": "NLP model that reads a news headline or article and tells you if it is real or fake.",
          "tags": ["Python", "NLP", "scikit-learn", "Flask"], "lang": "Python",
-         "url": "https://github.com/DeepakGupta2006/fake-news-detector"},
+         "live": "",  # <- paste the live website link of this project here, example "https://my-app.vercel.app"
+         "url": "https://fake-news-detector-frontend-ochre.vercel.app"},
         {"name": "NextCart", "desc": "Full-stack shopping website with product pages, live cart, checkout and an admin panel.",
          "tags": ["Next.js", "React", "MongoDB", "Tailwind"], "lang": "JavaScript",
-         "url": "https://github.com/DeepakGupta2006/NextCart"},
+         "live": "",  # <- paste the live website link of this project here, example "https://my-app.vercel.app"
+         "url": "https://next-cart-abc.vercel.app"},
         {"name": "Food Delivery", "desc": "Food ordering app with menu browsing, cart, order placing and order tracking.",
          "tags": ["React", "Node.js", "Express", "MongoDB"], "lang": "JavaScript",
-         "url": "https://github.com/DeepakGupta2006/food-del"},
+         "live": "",  # <- paste the live website link of this project here, example "https://my-app.vercel.app"
+         "url": "https://food-del-frontend-lpgx.onrender.com"},
     ],
     "sections": ["About Me", "Tech Stack", "Featured Projects", "GitHub Stats", "Contribution Graph", "Let's Connect", "Random Dev Quote"],
 }
@@ -82,6 +86,9 @@ PALETTES = {
 _P = PALETTES[PALETTE]
 C1, C2, C3 = _P["c"]; BG = _P["bg"]; CARD = _P["card"]; CT = _P["ct"]; PAN = _P["pan"]; PROJ = _P["proj"]; BL = _P.get("blob", _P["c"])
 ROOT = pathlib.Path(__file__).parent
+LANG_COLORS = {"Python": "#3b8fe6", "JavaScript": "#f7df1e", "TypeScript": "#3178c6", "Java": "#f89820", "C++": "#f34b7d", "C": "#a8b9cc",
+               "HTML": "#e34c26", "CSS": "#9b6bff", "Jupyter Notebook": "#f37626", "PHP": "#8892bf", "Go": "#00add8", "Rust": "#dea584",
+               "Kotlin": "#a97bff", "Dart": "#00b4ab", "Shell": "#89e051", "SQL": "#e38c00"}
 SANS = "'Segoe UI','Helvetica Neue',Arial,sans-serif"
 MONO = "'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace"
 OUT = pathlib.Path(__file__).parent / "assets"
@@ -293,8 +300,8 @@ def cards(c):
 <text x="26" y="58" font-family="{SANS}" font-size="21" font-weight="800" fill="url(#aur)">{esc(p["name"])}</text>
 {desc}{tg}
 <rect x="26" y="170" width="{W-52}" height="1" fill="#1e293b"/>
-<circle cx="32" cy="193" r="5" fill="{p['color']}"/><text x="44" y="197" font-family="{SANS}" font-size="12.5" fill="#cbd5e1">{esc(p["lang"])}</text>
-<g transform="translate({W-26-150} 180)"><rect width="150" height="26" rx="13" fill="url(#aur)"/><text x="75" y="17.5" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="800" letter-spacing="1.5" fill="{BG}">VIEW PROJECT ↗</text></g>'''
+<circle cx="32" cy="193" r="5.5" fill="{LANG_COLORS.get(p['lang'], p['color'])}" stroke="#fff" stroke-opacity=".35" stroke-width="1"/><text x="44" y="197" font-family="{SANS}" font-size="12.5" fill="#cbd5e1">{esc(p["lang"])}</text>
+<g transform="translate({W-26-150} 180)"><rect width="150" height="26" rx="13" fill="url(#aur)"/><text x="75" y="17.5" text-anchor="middle" font-family="{MONO}" font-size="11" font-weight="800" letter-spacing="1.5" fill="{BG}">LIVE PROJECT ↗</text></g>'''
         save(f"project{i}.svg", W, H, body)
 
 def laser(uid, W, H, clip_inner, dur="4.6s", op=".55"):
@@ -639,7 +646,7 @@ def devquote(c):
 
 def readme(c):
     u = c["username"]
-    P = lambda i: f'<a href="{c["projects"][i]["url"]}"><img src="assets/project{i+1}.svg" width="49%" alt="{c["projects"][i]["name"]}"/></a>'
+    P = lambda i: f'<a href="{c["projects"][i].get("live") or c["projects"][i]["url"]}"><img src="assets/project{i+1}.svg" width="49%" alt="{c["projects"][i]["name"]}"/></a>'
     n = len(c["projects"])
     # If the workflow downloaded your live GitFut card image, show that. Otherwise use the generated card.
     card_src = "assets/card.svg"
@@ -709,4 +716,3 @@ if __name__ == "__main__":
     sync_gitfut(c); banner(c); banner(c, footer=True); divider(); chips(c); about(c); card(c); panels(c, st); graph(c, st); stack(c); cards(c); connect(c); devquote(c)
     for i, s in enumerate(c["sections"], 1): header(s, i)
     readme(c); print("built:", sorted(p.name for p in OUT.iterdir()))
-
