@@ -8,7 +8,7 @@ CONFIG = {
     "username": "DeepakGupta2006",
     "role": "AI/ML  ·  FULL STACK  ·  DSA",
     "pill": "BUILD · SHIP · REPEAT",
-    "site_label": "deepak-portfolio.vercel.app",
+    "site_label": "DEEPAK.vercel.app",
     "site_url": "https://deepakgupta2006.vercel.app",
     "bio": "I turn messy data and half-formed ideas into products that work, from React front-ends to ML pipelines.",
     "motto": "Build simple. Make it work. Then scale.",
