@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://deepak-portfolio-deepak-gupta-s-project.vercel.app/"><img src="assets/banner.svg" width="100%" alt="Deepak R Gupta"/></a>
+<a href="https://deepakgupta2006.vercel.app"><img src="assets/banner.svg" width="100%" alt="Deepak R Gupta"/></a>
 
 <img src="assets/divider.svg" width="100%" alt=""/>
 
@@ -18,7 +18,7 @@
 
 <img src="assets/h3.svg" width="100%" alt="Featured Projects"/>
 
-<a href="https://zero-spoof.vercel.app"><img src="assets/project1.svg" width="49%" alt="Zero Spoof"/></a> 
+<a href="https://connect-x-real-time-chat-app.vercel.app"><img src="assets/project1.svg" width="49%" alt="ConnectX-Real-Time-Chat-App"/></a> 
 <a href="https://fake-news-detector-frontend-ochre.vercel.app"><img src="assets/project2.svg" width="49%" alt="Fake News Detector"/></a>
 
 <a href="https://next-cart-abc.vercel.app"><img src="assets/project3.svg" width="49%" alt="NextCart"/></a> 

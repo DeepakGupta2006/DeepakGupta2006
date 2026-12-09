@@ -8,8 +8,8 @@ CONFIG = {
     "username": "DeepakGupta2006",
     "role": "AI/ML  ·  FULL STACK  ·  DSA",
     "pill": "BUILD · SHIP · REPEAT",
-    "site_label": "deepakgupta.vercel.app",
-    "site_url": "https://deepak-portfolio-deepak-gupta-s-project.vercel.app/",
+    "site_label": "deepak-portfolio.vercel.app",
+    "site_url": "https://deepakgupta2006.vercel.app",
     "bio": "I turn messy data and half-formed ideas into products that work, from React front-ends to ML pipelines.",
     "motto": "Build simple. Make it work. Then scale.",
     "photo": "photo.jpg",
@@ -53,10 +53,10 @@ CONFIG = {
     # Example: {"contributions": 120, "stars": 3, "prs": 5, "issues": 1, "repos": 9, "followers": 4}
     "stats_manual": None,
     "projects": [
-        {"name": "Zero Spoof", "desc": "Anti-spoofing system that detects fake faces, photos and replay attacks before they get access.",
-         "tags": ["Python", "OpenCV", "Deep Learning"], "lang": "Python",
-         "live": "",  # <- paste the live website link of this project here, example "https://my-app.vercel.app"
-         "url": "https://zero-spoof.vercel.app"},
+         {"name": "ConnectX-Real-Time-Chat-App", "desc": "Real-time chat application with instant messaging, user authentication and live online status.",
+         "tags": ["React", "Node.js", "Express", "Socket.io", "PostgreSQL", "JWT"], "lang": "JavaScript",
+         "live": "",
+         "url": "https://connect-x-real-time-chat-app.vercel.app"},
         {"name": "Fake News Detector", "desc": "NLP model that reads a news headline or article and tells you if it is real or fake.",
          "tags": ["Python", "NLP", "scikit-learn", "Flask"], "lang": "Python",
          "live": "",  # <- paste the live website link of this project here, example "https://my-app.vercel.app"
