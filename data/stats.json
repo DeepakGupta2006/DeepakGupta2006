@@ -1,44 +1,44 @@
 {
   "login": "DeepakGupta2006",
-  "contributions": 341,
+  "contributions": 345,
   "stars": 22,
-  "prs": 14,
+  "prs": 15,
   "issues": 1,
   "repos": 16,
   "followers": 6,
-  "streak_current": 12,
+  "streak_current": 13,
   "streak_longest": 17,
   "streak_start": "2026-11-09",
   "streak_end": "2026-11-25",
   "languages": [
     {
       "name": "JavaScript",
-      "pct": 72.2,
+      "pct": 71.8,
       "color": "#f1e05a"
     },
     {
       "name": "Python",
-      "pct": 16.6,
+      "pct": 16.4,
       "color": "#3572A5"
     },
     {
       "name": "TypeScript",
-      "pct": 6.1,
+      "pct": 6.0,
       "color": "#3178c6"
     },
     {
       "name": "CSS",
-      "pct": 2.9,
+      "pct": 3.5,
       "color": "#663399"
     },
     {
       "name": "HTML",
-      "pct": 0.7,
+      "pct": 0.8,
       "color": "#e34c26"
     },
     {
       "name": "Java",
-      "pct": 0.5,
+      "pct": 0.4,
       "color": "#b07219"
     },
     {
@@ -53,10 +53,6 @@
     }
   ],
   "daily": [
-    {
-      "date": "2026-11-08",
-      "count": 0
-    },
     {
       "date": "2026-11-09",
       "count": 1
@@ -175,8 +171,12 @@
     },
     {
       "date": "2026-12-08",
-      "count": 3
+      "count": 6
+    },
+    {
+      "date": "2026-12-09",
+      "count": 1
     }
   ],
-  "updated": "2026-12-08 06:48 UTC"
+  "updated": "2026-12-09 04:55 UTC"
 }
